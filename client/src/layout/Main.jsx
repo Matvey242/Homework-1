@@ -1,7 +1,7 @@
 import styles from './main.module.css'
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import cn from 'classnames'
-import axios from 'axios'
+import { getCats, getDogs } from '../functions/func.jsx'
 
 function Main () {
     const [catActive, setCatActive] = useState(false)
@@ -10,29 +10,22 @@ function Main () {
     const [dogs, AllDogs] = useState([])
 
     const categoryText = useRef(null)
+
+    useEffect(() => {
+        getCats(AllCats)
+        getDogs(AllDogs)
+	}, [])
     
     const switchCat = () => {
         setCatActive(true)
         setDogActive(false)
         categoryText.current.textContent = 'Выбрана категория: коты'
-        getCats()
     }
 
     const switchDog = () => {
         setCatActive(false)
         setDogActive(true)
         categoryText.current.textContent = 'Выбрана категория: собаки'
-        getDogs()
-    }
-
-    const getCats = async () => {
-        const res = await axios.get('http://localhost:3000/cats')
-        AllCats(res.data)
-    }
-
-    const getDogs = async () => {
-        const res = await axios.get('http://localhost:3000/dogs')
-        AllDogs(res.data)
     }
 
     const catDiv = cn(styles['catDiv'], {
